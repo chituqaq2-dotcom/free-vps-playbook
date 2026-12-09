@@ -8,7 +8,7 @@
   - 住宅代理订阅：独立（socks 行 / base64 / Clash）。
 - Clash YAML：PROXY 选择组第一项「⚡自动选择」（url-test，gstatic 204，300 s，tolerance 80），新节点必须同时进两个组。
 - 改动流程：拉当前脚本 → 本地备份（带日期和原因）→ 修改 → 部署 → `curl` 验证 base64 行数和 Clash 节点数 → 让用户刷新订阅。
-- Workers API 部署：multipart 的脚本字段需要 `filename=worker.js`；重新部署时保留已有 secret 绑定（`keep_bindings`）。
+- Workers API 部署：multipart 的脚本字段需要 `filename=worker.js`，且必须和 `metadata.main_module` 一致（否则报 10021）；重新部署时保留已有 secret 绑定（`keep_bindings`）。PUT 后等约 70 秒再验证。
 - 临时安装脚本可以挂在 Worker 的一个随机路由或临时子域上，装完立即删。
 
 ## 补充约定
@@ -16,3 +16,6 @@
 - 注入整行 YAML 后必须 `yaml.safe_load` 校验最终输出；少一个 `}` 客户端就整份订阅解析失败。
 - base64 行的顺序会影响部分客户端的默认选择：新节点（尤其没验证过的）建议追加在末尾，别插在第一行。
 - 每次改动的本地备份按时间+原因命名，形成可回滚的链；改完同时核对 base64 行数、Clash proxies 数、PROXY 组和自动选择组成员数，并把预期数量同步给巡检任务。
+- 节点名统一 `国旗 【家宽】/【机房】名称 | …`（前置不加标签）；家宽运营商直连不通的节点可加一份 `dialer-proxy` 经前置的副本（经用户批准）。
+- 公共分享的代理只进 PROXY，不进 ⚡自动选择。
+- 住宅代理池若只给 HTTPS 代理（例如 URnetwork 免费号 2026-12 起），Clash 用 `type: http` + `tls: true`，国内照样要经前置链式。详见 docs/12。
