@@ -22,7 +22,7 @@
 | [10-lessons-2026-11-25-26](docs/10-lessons-2026-11-25-26.md) | 接手、宿主宕机处理顺序、链式落地、平台反代缓冲、赠金服务与个人信息 |
 | [11-lessons-2026-11-28-12-01](docs/11-lessons-2026-11-28-12-01.md) | 订阅按 UA 分流、小火箭 SOCKS5 落地、第三方节点、行数校验、URnetwork 单名额、平台故障 |
 | [12-lessons-2026-12-02-12-09](docs/12-lessons-2026-12-02-12-09.md) | 经前置链式副本、cfst `-allip`、平台删机清理清单、Altare 手机验证、ASCS LXC 故障、URnetwork 改 HTTPS、公共代理不进自动组、家宽/机房标签、Worker 部署坑 |
-| [13-lessons-2026-12-10-12-12](docs/13-lessons-2026-12-10-12-12.md) | Hysteria2 补直连、mlkem、Node.js 容器节点、不适合做节点的免费机、签到面板、域名券、前置按 colo 选与回滚、手把手教用户点控制台、IPv6 直连实测 |
+| [13-lessons-2026-12-10-12-12](docs/13-lessons-2026-12-10-12-12.md) | Hysteria2 补直连、mlkem、Node.js 容器、前置按 colo 选与回滚、野生反代 IP 限流坑、二级路由 IPv6 桥模式、Hy2-IPv6 抗丢包与 Clash `ipv6: true` 排坑 |
 
 | 模板 | 用途 |
 |---|---|
