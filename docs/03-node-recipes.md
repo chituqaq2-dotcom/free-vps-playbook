@@ -26,11 +26,22 @@
 - 同一台机器多开一个 WS inbound（如 10001）+ 第二条隧道（`templates/add_cf_tunnel_ws.sh`）。
 - 订阅里 server 写优选域名（如 `www.visa.com.sg`），SNI/Host 写隧道域名，名字加「-优选」。
 - 电信用户往往直连 REALITY 跑不满时，优选 CF 反而更稳。
+- 选优选 IP/域名先看落点机房：`curl --noproxy '*' --resolve <订阅域名>:443:<候选IP> https://<订阅域名>/cdn-cgi/trace` 看 `colo=`，必须和隧道连接器同机房（如机器在东京就要 NRT）。社区优选域名 ping 低不代表落点对：落到别的机房要再绕一段，延迟能翻几倍。详见 docs/13。
 
 ## IPv6-only 机器
 - 见 `templates/xray_ws_ipv6only.json`：freedom `domainStrategy: UseIPv6` + 公共 DNS64，IPv4-only 站点会经 NAT64 出（出口在 NAT64 提供方所在国）。
 - WARP WireGuard 出口在这类 LXC 里实测 TLS 卡 ~11 s，放弃。
 - Agent 沙箱若没有 IPv6，就通过另一台有 IPv6 的机器（例如一个免费容器）做跳板 SSH。
+
+## 给云主机加公网 IPv6（以 Oracle OCI 为例）
+用途：运营商到机房 IPv4 晚高峰拥堵时，IPv6 路由往往不同、更稳，可作直连备用。全程免费，不动 IPv4。
+1. VCN → IP administration → Add CIDR Block/Prefix → 只打开「Oracle allocated IPv6 /56 prefix」。
+2. 子网 → IP administration → Add Oracle-allocated IPv6 Prefix → 填两位十六进制子网号（`00` 可能被拒，填 `01`；用英文输入法）→ 得到一个 /64。新版控制台子网的 Edit 里没有 IPv6 开关。
+3. 子网用的路由表 → Add Route Rules：Protocol Version IPv6，Target Internet Gateway，Destination `::/0`。原 IPv4 规则不动。
+4. 安全列表：入站 `::/0` 放 TCP 443、UDP 443、ICMPv6（下拉里叫 IPv6-ICMP，别选成 IPv4 的 ICMP）；出站 `::/0` 全协议。
+5. 实例 → Networking → 主 VNIC → IP administration → Assign IPv6 address：选刚才的 /64，自动分配，CIDR prefix length 填 128。
+6. 机器上：先备份 netplan，新建一个单独文件（如 `60-ipv6.yaml`）只写该网卡 `dhcp6: true`，`netplan apply`；别改 cloud-init 生成的原文件。确认 xray/hysteria 监听的是 `*:443`（双栈），ip6tables 放行。
+7. 验收：Agent 沙箱常没有 IPv6，只能测出站；入站让用户在家关代理跑 `ping -6` 和 `Test-NetConnection <IPv6> -Port 443`。加进订阅另作一条「-IPv6」节点，原节点不动，先问用户。
 
 ## 进程托管
 - 有 systemd：每个进程一个 unit，`Restart=always`，`enable --now`。
