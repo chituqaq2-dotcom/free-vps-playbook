@@ -23,6 +23,7 @@
 | [11-lessons-2026-11-28-12-01](docs/11-lessons-2026-11-28-12-01.md) | 订阅按 UA 分流、小火箭 SOCKS5 落地、第三方节点、行数校验、URnetwork 单名额、平台故障 |
 | [12-lessons-2026-12-02-12-09](docs/12-lessons-2026-12-02-12-09.md) | 经前置链式副本、cfst `-allip`、平台删机清理清单、Altare 手机验证、ASCS LXC 故障、URnetwork 改 HTTPS、公共代理不进自动组、家宽/机房标签、Worker 部署坑 |
 | [13-lessons-2026-12-10-12-12](docs/13-lessons-2026-12-10-12-12.md) | Hysteria2 补直连、mlkem、Node.js 容器、前置按 colo 选与回滚、野生反代 IP 限流坑、二级路由 IPv6 桥模式、Hy2-IPv6 抗丢包与 Clash `ipv6: true` 排坑 |
+| [14-lessons-2026-12-13-12-16](docs/14-lessons-2026-12-13-12-16.md) | PAYG 后好抢 A1 与 4 核计费、Hy2 优于 REALITY、免费 CDN 前置不稳、WireGuard 入口解析、控制台挂了的巡检、代币站迁域名 |
 
 | 模板 | 用途 |
 |---|---|
