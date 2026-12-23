@@ -116,3 +116,11 @@
 - 新旧两台并存期间按小时累计，只要当月总 OCPU-h 不超额度就不扣费；迁完尽快删旧机。块存储也算总量（200 GB），新机启动盘要算进去。
 - 抢机 workflow 加新模式时，注意其他定时触发器可能仍在派旧模式；旧模式立即退出（实例已存在）是正常现象，不要当失败。
 
+
+## Oracle A1：2C 换 4C 的搬家（2026-12）
+- A1 实例不能原地扩配置时（控制台提示该 shape 不支持调整），只能先抢一台新的 4C/24G，再搬过去。PAYG 租户的 A1 免费额度按整月总量算（OCPU 小时 / GB 小时），新旧两台短暂并存不会超；搬完就删旧机。
+- 只备份配置文件不够：还要带上 `/usr/local/bin/hysteria`、`cloudflared` 这类二进制，以及 systemd 单元里 `User=` 用到的系统用户（xray、hysteria）。缺用户时服务报 `status=217/USER`。
+- 探针（哪吒）新机先 enable 不 start，删旧机后再启动，避免同一个探针 ID 两台同时在线。
+- 用 iptables 规则文件恢复时，重定向要在 sudo 里：`sudo sh -c "iptables-restore < /etc/iptables/rules.v4"`。
+- Python OCI SDK 的 NLB 加后端参数顺序是 `create_backend(nlb_id, create_backend_details, backend_set_name)`，传错会报 400 "Unable to parse message body"。先加新后端，成功后再删旧后端，等健康检查变 OK。
+- 切换前用客户端实测出口 IP（直连和经前置各一次），再终止旧机。
