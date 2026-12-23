@@ -18,13 +18,9 @@
 | [06-automation](docs/06-automation.md) | GitHub Actions、CF cron、定时任务、防回收 |
 | [07-providers](docs/07-providers.md) | 各免费机平台的额度、坑、适用场景 |
 | [08-handoff-checklist](docs/08-handoff-checklist.md) | 新 Agent 接手第一天要做的事 |
-| [09-lessons-2026-11-27](docs/09-lessons-2026-11-27.md) | 新羊毛四项核实、平台核查结果、广告代币续期、网页终端装哪吒、沙箱小坑 |
-| [10-lessons-2026-11-25-26](docs/10-lessons-2026-11-25-26.md) | 接手、宿主宕机处理顺序、链式落地、平台反代缓冲、赠金服务与个人信息 |
-| [11-lessons-2026-11-28-12-01](docs/11-lessons-2026-11-28-12-01.md) | 订阅按 UA 分流、小火箭 SOCKS5 落地、第三方节点、行数校验、URnetwork 单名额、平台故障 |
-| [12-lessons-2026-12-02-12-09](docs/12-lessons-2026-12-02-12-09.md) | 经前置链式副本、cfst `-allip`、平台删机清理清单、Altare 手机验证、ASCS LXC 故障、URnetwork 改 HTTPS、公共代理不进自动组、家宽/机房标签、Worker 部署坑 |
-| [13-lessons-2026-12-10-12-12](docs/13-lessons-2026-12-10-12-12.md) | Hysteria2 补直连、mlkem、Node.js 容器、前置按 colo 选与回滚、野生反代 IP 限流坑、二级路由 IPv6 桥模式、Hy2-IPv6 抗丢包与 Clash `ipv6: true` 排坑 |
-| [14-lessons-2026-12-13-12-16](docs/14-lessons-2026-12-13-12-16.md) | PAYG 后好抢 A1 与 4 核计费、Hy2 优于 REALITY、免费 CDN 前置不稳、WireGuard 入口解析、控制台挂了的巡检、代币站迁域名、平台停机重启与自动重登、连败后换环境再注册、PAYG 下别开超额规格 |
-| [15-lessons-2026-12-17-12-23](docs/15-lessons-2026-12-17-12-23.md) | REALITY 的 mlkem 参数（客户端兼容先于线路）、甲骨文跨区 NLB+DRG 前置与换 IP、前置延迟看路由、订阅清理与删组、命名写全、核实免费平台、试用到期取消 |
+| [09-lessons-subscription-and-clients](docs/09-lessons-subscription-and-clients.md) | 订阅按 UA 分流、链式落地与经前置副本、cfst `-allip`、REALITY 的 mlkem、Hy2、IPv6、命名、Worker 部署坑 |
+| [10-lessons-platforms-and-machines](docs/10-lessons-platforms-and-machines.md) | 新羊毛四项核实、宿主宕机处理、平台删机清理、LXC 闪停、Oracle Always Free/PAYG、容器类平台 |
+| [11-lessons-operations](docs/11-lessons-operations.md) | 接手与换号、额度、哪吒安装不过密钥、代币/签到自动化、个人信息与安全 |
 
 | 模板 | 用途 |
 |---|---|

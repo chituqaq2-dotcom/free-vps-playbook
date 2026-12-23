@@ -13,4 +13,4 @@
 ## 补充（2026-11）
 - 哪吒 2.x：agent 的 client secret 只在后台 Servers → Installation command 里出现；要先在 Settings 填好 Agent 连接地址和站点名，这条命令才会显示。
 - 机器删掉后，后台条目会一直显示离线/从未上报，巡检要么忽略这个 id，要么问用户后删掉条目；别让它天天报红灯。
-- 面板网页终端装 agent 的“临时 root 密码法”见 [09 篇第 4 节](09-lessons-2026-11-27.md)。
+- 面板网页终端装 agent 的“临时 root 密码法”见 [11 篇「网页终端装哪吒」](11-lessons-operations.md)。
