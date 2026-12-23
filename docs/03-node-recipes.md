@@ -43,6 +43,13 @@
 6. 机器上：先备份 netplan，新建一个单独文件（如 `60-ipv6.yaml`）只写该网卡 `dhcp6: true`，`netplan apply`；别改 cloud-init 生成的原文件。确认 xray/hysteria 监听的是 `*:443`（双栈），ip6tables 放行。
 7. 验收：Agent 沙箱常没有 IPv6，只能测出站；入站让用户在家关代理跑 `ping -6` 和 `Test-NetConnection <IPv6> -Port 443`。加进订阅另作一条「-IPv6」节点，原节点不动，先问用户。
 
+## 跨区前置（Oracle NLB + DRG/RPC）
+- 前置区域：建 VCN（网段别和落地区域重叠）、公共子网、IGW；安全列表放行 TCP/UDP 443。
+- 两边各建 DRG 并挂 VCN，再各建 RPC 建立对等；落地区域 VCN 的默认路由表加「前置网段 → DRG」，前置区域同理加回程。
+- 前置区域建免费 NLB：公网、TCP+UDP 监听 443、后端类型 IP 填落地机内网 IP:443、关「保留源 IP」、健康检查 TCP 443。超时字段要填非 0 值。
+- 订阅里复制落地机的 REALITY / Hy2 参数，只把 server 换成 NLB 公网 IP，名字标「经XX前置」。
+- 用户那边先 `Test-NetConnection <IP> -Port 443` 测通再加订阅；不通就删 NLB 重建换 IP。
+
 ## 进程托管
 - 有 systemd：每个进程一个 unit，`Restart=always`，`enable --now`。
 - 无 systemd：`templates/run_watch.sh`（缺哪个拉哪个，每 30 s 巡检）+ `.bashrc` 钩子。这类机器重启后要有人打开 web console 触发一次。
