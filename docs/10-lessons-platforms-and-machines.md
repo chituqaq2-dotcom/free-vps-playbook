@@ -124,3 +124,8 @@
 - 用 iptables 规则文件恢复时，重定向要在 sudo 里：`sudo sh -c "iptables-restore < /etc/iptables/rules.v4"`。
 - Python OCI SDK 的 NLB 加后端参数顺序是 `create_backend(nlb_id, create_backend_details, backend_set_name)`，传错会报 400 "Unable to parse message body"。先加新后端，成功后再删旧后端，等健康检查变 OK。
 - 切换前用客户端实测出口 IP（直连和经前置各一次），再终止旧机。
+
+## 面板类免费容器抢名额的坑（2026-12，Pterodactyl 改版面板）
+- 注册时会比对浏览器时区和出口 IP 地理位置，不一致直接拒绝；云端浏览器常过不去，让用户本地用和时区一致的出口注册。
+- 开机接口（POST /api/servers）每次都要人机验证（hCaptcha/滑块 + PoW），满员节点过了验证也返回 422，不能排队；只能轮询剩余名额，有空位再弹验证提交。
+- 轮询脚本放在用户自己已登录的标签页控制台里跑（同源 Cookie + CSRF），云端浏览器拿不到会话 Cookie。

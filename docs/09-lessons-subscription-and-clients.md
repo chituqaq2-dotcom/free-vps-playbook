@@ -142,3 +142,9 @@
 
 ### 命名（2026-12-17-12-23）
 - 名字写全不偷懒：主节点带协议（-REALITY / -Hy2）、CDN 隧道写清楚经哪个前置、跨区前置写「经XX前置」、没测速写「未测速」、只支持 IPv6 写「仅IPv6」。改一条名字时顺手检查其它节点是否同样规范。
+
+## AnyTLS 节点并入订阅（2026-12）
+- Clash（mihomo 内核）：`type: anytls`，字段 `server / port / password / sni / skip-cert-verify / client-fingerprint / udp`；password 就是 URI 里 @ 前那段。
+- 小火箭、v2rayN 用的 base64 列表：直接放 `anytls://<password>@<host>:<port>?sni=<sni>&insecure=1#<名字>`。
+- xray 不支持 AnyTLS，沙箱实测要用 sing-box（outbound `type: anytls` + `tls.insecure`）。
+- 第三方 Clash 订阅并入时，TUIC/Hy2 走 UDP，美国沙箱一般测不了，只能测 REALITY/WS；命名照规则补全，延迟用用户客户端实测值。
