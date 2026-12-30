@@ -135,3 +135,7 @@
 - 容器只给一个 TCP 端口、没有 root、没有 systemd：上传一个 index.js（面板「文件」→上传，覆盖原 index.js），由 Node 下载 xray 官方 zip（按 process.arch 选 arm64/64，用 zlib 自己解 zip，不依赖 unzip），写配置后 spawn 运行，进程退出就隔几秒重启。端口读环境变量 SERVER_PORT。
 - 单端口无域名时用 VLESS REALITY vision 最省事；xray 会提示 microsoft.com 目标和非 443 端口更容易被封，只是警告。
 - xray 26.x 起 VLESS 出站去掉了 settings.vnext，要把 address/port/id/flow 直接写在 settings 里；本地测试客户端配置老写法会直接启动失败。
+
+## 补记（2026-12-31）
+- 沙箱类免费层（如 Sandscale Free）：每月约 100 vCPU 小时、单次最长 4 小时、无公网入口、结束后文件默认丢失，只适合临时跑代码/编译，不适合当 VPS 或代理节点。
+- 甲骨文 PAYG 租户只用 Always Free 资源时，Cost Analysis 与 Invoices 应持续为 0；账单数据约延迟 24 小时，月底后隔一两天再核整月。登录除用户名密码外需填租户名并过 MFA。
